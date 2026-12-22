@@ -111,6 +111,7 @@ export default function CreateJobForm() {
   });
 
   const skills = watch("skills") ?? [];
+  const description = watch("description") ?? "";
 
   function addSkill() {
     const normalizedSkill = skillInput.trim();
@@ -286,6 +287,7 @@ export default function CreateJobForm() {
           <FormField
             label="Annual salary"
             htmlFor="salary"
+            description="Enter annual salary in INR (e.g. 1200000 for ₹12 LPA)."
             error={errors.salary?.message}
             required
           >
@@ -363,6 +365,9 @@ export default function CreateJobForm() {
             placeholder="Describe the role and its responsibilities..."
             className={`${selectClassName} resize-y`}
           />
+          <p className="mt-2 text-right text-xs text-slate-500">
+            {description.length} characters
+          </p>
         </FormField>
 
         <Controller
@@ -372,7 +377,7 @@ export default function CreateJobForm() {
             <FormField
               label="Required skills"
               htmlFor="skillInput"
-              description="Press Enter or comma after each skill."
+              description={`Press Enter or comma after each skill. ${skills.length}/15 skills added.`}
               error={errors.skills?.message}
             >
               <div className="rounded-xl border border-slate-300 bg-white p-3 transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10">
@@ -409,6 +414,7 @@ export default function CreateJobForm() {
                     }
                     onKeyDown={handleSkillKeyDown}
                     placeholder="React, TypeScript, Next.js"
+                    aria-label="Enter a required skill"
                     className="min-w-0 flex-1 border-0 bg-transparent px-1 py-1.5 text-sm text-slate-900 outline-none placeholder:text-slate-400"
                   />
 
