@@ -289,7 +289,7 @@ export default function RegisterPage() {
   );
 }
 
-function Feature({ icon, title, description }) {
+function Feature({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
     <div className="flex items-center gap-4">
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/70 bg-white/50 text-[#6544d8] shadow-sm backdrop-blur">
@@ -309,7 +309,7 @@ function InputField({
   icon,
   placeholder,
   type = "text",
-}) {
+}: { label: string; icon: React.ReactNode; placeholder: string; type?: string }) {
   return (
     <div>
       <label className="mb-2 block text-sm font-medium text-gray-700">
