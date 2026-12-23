@@ -74,7 +74,7 @@ interface ApiResponse {
   message?: string;
 }
 
-export default function CreateJobForm() {
+export default function CreateJobForm({ preview = false }: { preview?: boolean }) {
   const router = useRouter();
 
   const [skillInput, setSkillInput] = useState("");
@@ -161,6 +161,10 @@ export default function CreateJobForm() {
   const onSubmit: SubmitHandler<
     CreateJobSchema
   > = async (data) => {
+    if (preview) {
+      setSuccessMessage("Preview only. Your job was not published.");
+      return;
+    }
     setApiError(null);
     setSuccessMessage(null);
 
@@ -440,7 +444,7 @@ export default function CreateJobForm() {
       <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:justify-end sm:px-8">
         <button
           type="button"
-          onClick={() => router.back()}
+          onClick={() => preview ? router.push("/preview/jobs") : router.back()}
           disabled={isSubmitting}
           className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
