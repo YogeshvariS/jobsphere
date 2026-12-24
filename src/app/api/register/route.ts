@@ -8,9 +8,16 @@ import { registerSchema } from "@/modules/auth/validations/register.schema";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-
-    const validatedData = registerSchema.parse(body);
+    const parsed = registerSchema.safeParse(
+      await request.json().catch(() => null),
+    );
+    if (!parsed.success) {
+      return NextResponse.json(
+        { success: false, message: parsed.error.issues[0].message },
+        { status: 400 },
+      );
+    }
+    const validatedData = parsed.data;
 
     await connectDB();
 
@@ -26,13 +33,11 @@ export async function POST(request: Request) {
         },
         {
           status: 409,
-        }
+        },
       );
     }
 
-    const hashedPassword = await hashPassword(
-      validatedData.password
-    );
+    const hashedPassword = await hashPassword(validatedData.password);
 
     const userDoc = await User.create({
       name: validatedData.name,
@@ -53,10 +58,24 @@ export async function POST(request: Request) {
       },
       {
         status: 201,
-      }
+      },
     );
   } catch (error) {
-    console.error("Registration Error:", error);
+    if (
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      error.code === 11000
+    ) {
+      return NextResponse.json(
+        { success: false, message: "User already exists" },
+        { status: 409 },
+      );
+    }
+    console.error(
+      "Registration failed",
+      error instanceof Error ? error.name : "Unknown error",
+    );
 
     return NextResponse.json(
       {
@@ -65,7 +84,7 @@ export async function POST(request: Request) {
       },
       {
         status: 500,
-      }
+      },
     );
   }
 }

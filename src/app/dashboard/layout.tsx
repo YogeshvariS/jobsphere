@@ -22,7 +22,7 @@ export default async function DashboardLayout({
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      <Sidebar />
+      <Sidebar employer={session.user.role === "EMPLOYER"} />
 
       <div className="flex flex-1 flex-col">
         <Navbar

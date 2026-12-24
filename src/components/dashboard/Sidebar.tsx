@@ -51,7 +51,7 @@ const menuItems = [
   },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ employer }: { employer: boolean }) {
   return (
     <aside className="flex h-screen w-64 flex-col bg-slate-900 text-white">
       <div className="border-b border-slate-700 p-6">
@@ -64,6 +64,7 @@ export default function Sidebar() {
 
       <nav className="flex-1 p-4">
         {menuItems.map((item) => {
+          if (!employer && item.href === "/dashboard/jobs/create") return null;
           const Icon = item.icon;
 
           return (

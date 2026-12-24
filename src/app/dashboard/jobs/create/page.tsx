@@ -1,6 +1,12 @@
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
+import { authOptions } from "@/lib/auth/auth.config";
 import CreateJobForm from "@/components/jobs/CreateJobForm";
 
-export default function CreateJobPage() {
+export default async function CreateJobPage() {
+  const session = await getServerSession(authOptions);
+  if (!session) redirect("/login");
+  if (session.user.role !== "EMPLOYER") redirect("/dashboard/jobs");
   return (
     <div className="mx-auto max-w-5xl">
       <div className="mb-8">
